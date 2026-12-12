@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bukola | Frontend Developer</title>
+  <meta name="description" content="Bukola is a frontend developer building responsive, modern websites with HTML, CSS and JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f5f7;
+      --surface: #ffffff;
+      --ink: #14213d;
+      --muted: #55627a;
+      --accent: #1f7a6d;
+      --accent-dark: #165c52;
+      --line: #d9e0e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    h1, h2, h3, .logo { font-family: "Sora", system-ui, sans-serif; line-height: 1.2; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      padding: 14px 6%;
+      background: var(--ink);
+      color: #fff;
+    }
+    .logo { font-size: 1.1rem; font-weight: 700; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+    .nav-links a:hover { border-bottom-color: #7fd1c4; }
+
+    section { padding: 72px 6%; }
+    .inner { max-width: 1000px; margin: 0 auto; }
+    h2 { font-size: 1.7rem; margin-bottom: 20px; }
+
+    /* Hero */
+    .hero { background: var(--ink); color: #fff; padding-top: 56px; padding-bottom: 72px; }
+    .hero .inner { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+    .hero-text { flex: 1 1 320px; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 8px; }
+    .hero h2 { font-size: 1.2rem; font-weight: 500; color: #7fd1c4; margin-bottom: 16px; }
+    .hero p { max-width: 52ch; color: #d3dbe6; margin-bottom: 28px; }
+    .hero-photo {
+      flex: 0 1 260px;
+      width: 260px; height: 260px; max-width: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #7fd1c4;
+      background: #22335a;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 6px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 2px solid #7fd1c4; font-family: inherit; font-size: 1rem;
+    }
+    .btn-primary { background: #7fd1c4; color: var(--ink); }
+    .btn-primary:hover { background: #a3e2d8; }
+    .btn-ghost { color: #fff; }
+    .btn-ghost:hover { background: rgba(127, 209, 196, 0.15); }
+
+    /* About */
+    #about p { max-width: 65ch; color: var(--muted); }
+
+    /* Skills */
+    #skills { background: var(--surface); }
+    .skills-container { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skills-container span {
+      padding: 10px 20px; border: 1px solid var(--line); border-radius: 6px;
+      font-weight: 600; background: var(--bg);
+    }
+    .skills-container .learning { border-style: dashed; color: var(--muted); }
+
+    /* Projects */
+    .project-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .project-card h3 { font-size: 1.1rem; }
+    .project-card p { color: var(--muted); flex: 1; }
+    .project-card .btn {
+      align-self: flex-start;
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      padding: 10px 18px; font-size: 0.95rem;
+    }
+    .project-card .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .coming { margin-top: 24px; color: var(--muted); font-size: 0.95rem; }
+
+    /* Contact */
+    #contact { background: var(--ink); color: #fff; }
+    #contact p { color: #d3dbe6; margin-bottom: 20px; }
+    #contact .btn-primary { color: var(--ink); }
+
+    footer { text-align: center; padding: 22px 6%; background: #0d1830; color: #aab5c8; font-size: 0.9rem; }
+
+    @media (max-width: 600px) {
+      section { padding: 56px 6%; }
+      .hero .inner { gap: 28px; }
+      .hero-photo { width: 200px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <h2 class="logo">DevOluwabukolami</h2>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="inner">
+      <div class="hero-text">
+        <h1>Hi, I’m Bukola</h1>
+        <h2>Frontend Developer</h2>
+        <p>I build responsive, modern websites using HTML, CSS and JavaScript.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <img class="hero-photo"
+           src="WhatsApp%20Image%202026-03-31%20at%2010.19.26%20PM%20(1).jpeg"
+           alt="Bukola, frontend developer"
+           onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="inner">
+      <h2>About me</h2>
+      <p>I’m a passionate frontend developer focused on building responsive, modern web applications. I’m currently improving my JavaScript skills and working on personal projects to strengthen my development experience.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="inner">
+      <h2>My projects</h2>
+      <div class="project-container">
+
+        <div class="project-card">
+          <h3>Food Website</h3>
+          <p>A responsive food website built with HTML and CSS.</p>
+          <a class="btn" href="https://devoluwabukolami.github.io/Food-Website/" target="_blank" rel="noopener">View project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Weather App</h3>
+          <p>A weather app that shows current conditions for a city.</p>
+          <a class="btn" href="https://devoluwabukolami.github.io/Weather-app/" target="_blank" rel="noopener">View project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>To-Do App</h3>
+          <p>A simple app to add and manage daily tasks.</p>
+          <a class="btn" href="https://devoluwabukolami.github.io/to-do-app/" target="_blank" rel="noopener">View project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Glass Login Page</h3>
+          <p>A modern glassmorphism login page built with HTML and CSS.</p>
+          <a class="btn" href="https://devoluwabukolami.github.io/glass-login/" target="_blank" rel="noopener">View project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>We Used To</h3>
+          <p>A nostalgia-themed web project.</p>
+          <a class="btn" href="https://devoluwabukolami.github.io/WE-USED-TO/" target="_blank" rel="noopener">View project</a>
+        </div>
+
+      </div>
+      <p class="coming">Currently building: Helpdesk Pro, a customer support app.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="inner">
+      <h2>Skills</h2>
+      <div class="skills-container">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span class="learning">JavaScript (learning)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="inner">
+      <h2>Contact</h2>
+      <p>Want to work together or give me feedback? Send me an email.</p>
+      <a class="btn btn-primary" href="mailto:bukolaobisakin@gmail.com">bukolaobisakin@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 DevOluwabukolami. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
